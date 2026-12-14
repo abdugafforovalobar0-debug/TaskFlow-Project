@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+        <aside class="sidebar">
+            <h2 class="logo">✦ TaskFlow</h2>
+
+            <p class="menu-title">MENU</p>
+            <button class="nav active" data-filter="all">▦ All Tasks</button>
+            <button class="nav" data-filter="active">◷ Pending</button>
+            <button class="nav" data-filter="completed">✓ Completed</button>
+            <button class="nav" data-filter="important">★ Important</button>
+
+            <div class="sidebar-bottom">
+                <p>YOUR PRODUCTIVITY</p>
+                <h2 id="progress">0%</h2>
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+                <small>Keep moving forward!</small>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header>
+                <div>
+                    <p class="welcome">WELCOME BACK 👋</p>
+                    <h1>My Workspace</h1>
+                    <p class="subtitle">Organize your day. Achieve your goals.</p>
+                </div>
+                <div class="date" id="today"></div>
+            </header>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <span>Total Tasks</span>
+                    <h2 id="total">0</h2>
+                    <small>All your tasks</small>
+                </div>
+                <div class="stat-card">
+                    <span>Completed</span>
+                    <h2 id="done">0</h2>
+                    <small>Successfully finished</small>
+                </div>
+                <div class="stat-card">
+                    <span>Pending</span>
+                    <h2 id="pending">0</h2>
+                    <small>Waiting for you</small>
+                </div>
+            </section>
+
+            <section class="task-section">
+                <div class="section-header">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Manage your daily activities</p>
+                    </div>
+                    <button class="add-btn" id="openForm">+ Add Task</button>
+                </div>
+
+                <form id="taskForm" class="task-form hidden">
+                    <input id="taskInput" type="text" placeholder="Enter your task..." required>
+                    <select id="priority">
+                        <option value="normal">Normal</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <button type="submit">Save Task</button>
+                </form>
+
+                <input type="search" id="search" class="search" placeholder="⌕ Search your tasks...">
+
+                <div id="taskList" class="task-list"></div>
+
+                <p id="empty" class="empty">No tasks found. Add your first task!</p>
+            </section>
+
+            <footer>© 2026 TaskFlow. Built with passion.</footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
